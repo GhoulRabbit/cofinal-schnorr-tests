@@ -1,0 +1,160 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}\newcommand{\Nul}{\mathcal N}\newcommand{\M}{\mathcal M}\newcommand{\Nat}{\mathbb N}
+\newcommand{\cof}{\operatorname{Cof}}\newcommand{\med}{\leq_{\mathrm s}}
+\newcommand{\B}{\mathcal B}\newcommand{\non}{\operatorname{Non}}
+\hypersetup{pdftitle={Dominating and unbounded families in the computable Cichoń diagram},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Dominating and unbounded families in the computable Cichoń diagram\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.} We compute two sets of Medvedev degrees in McDonald's diagram for families of individually computable objects. Domination is equivalent to cofinality for computable meagre sets in Cantor or Baire space and for computable Schnorr null sets. In fact, a dominating family uniformly lists all computable Schnorr tests with their original open levels. Unboundedness is equivalent to escaping computable meagre sets, again in either Cantor or Baire space. The latter result uses a tree with no computable path to extract a natural-number clock from a binary sequence. In the other direction, an unbounded family of clocks supplies enough successful finite extensions to escape each given meagre set.
+
+\smallskip\noindent\textit{Keywords.} Computability theory, Schnorr tests, Medvedev reducibility, Cichoń's diagram.
+
+\section{A question about entire families}
+An algorithm enumerating open subsets of Cantor space can stop adding cylinders when a prescribed measure bound would be exceeded. This gives an upper bound on the final measure. A Schnorr test also requires the measures of its open levels to be computable, uniformly in the level. A small, late addition can prevent such a computation if there is no effective bound on all the additions yet to come.
+
+McDonald's Question 5.2 asks which arrows of his diagram for mass problems reverse under Muchnik reducibility. He singles out the part above the dominating-sequence node as a candidate for collapse even under Medvedev reducibility \cite[Fig.~8 and Question~5.2]{mcd}. We prove this prediction. We also settle a comparison raised after his Proposition 3.18. In the category-avoidance problem a sequence of computable points of Cantor space carries exactly as much computational power as a corresponding sequence of points of Baire space. The result identifies a second, strictly lower, degree in the diagram.
+
+For mass problems $P,Q$, write $P\med Q$ if one oracle algorithm takes every member of $Q$ to a member of $P$. A sequence is supplied by its join. Each row in the classes considered here has a computable name. The join itself may be noncomputable. A row is accessed by its values, with no requirement that the join supply program indices for the rows. Let $\D$ consist of sequences $(d_i)_{i\in\Nat}$ of total computable functions such that for each total computable $f$ there is $i$ with $f(n)\leq d_i(n)$ for all sufficiently large $n$.
+
+We use the codes of \cite[Sec.~3 and Def.~3.5]{mcd}. A Schnorr test is a uniformly effectively open sequence $(U_n)$ in Cantor space $2^{\Nat}$, with $\lambda(U_n)\leq 2^{-n}$ and with $\lambda(U_n)$ uniformly computable. Here $\lambda$ denotes the fair-coin measure. Its null set is $\bigcap_n U_n$. A solution of $\cof(\Nul)$ is a sequence of individually computable test codes whose null sets are cofinal under inclusion among the sets with computable test codes. In Baire space $\Nat^{\Nat}$ a meagre code is a sequence of trees whose path sets are nowhere dense, representing the union of those path sets. We write $\M$ for this case and $\M_C$ for the Cantor-space case. The cofinality problems for these codes are defined in the same way.
+
+\begin{theorem}\label{thm:cof}
+From a member of $\D$ one can uniformly list computable Schnorr tests in such a way that every computable Schnorr test occurs with exactly its original open sets at all levels. Consequently
+\[
+  \D\equiv_{\mathrm s}\cof(\M)\equiv_{\mathrm s}\cof(\M_C)
+  \equiv_{\mathrm s}\cof(\Nul).
+\]
+\end{theorem}
+
+Let $\B$ consist of sequences $(b_i)$ of total computable functions such that, for each total computable $h$, some $b_i(n)>h(n)$ for infinitely many $n$. An element of $\non(\M)$ is a sequence of individually computable points of Baire space with at least one point outside each computably coded meagre set. Define $\non(\M_C)$ identically in Cantor space.
+
+\begin{theorem}\label{thm:non}
+\[
+  \B\equiv_{\mathrm s}\non(\M_C)\equiv_{\mathrm s}\non(\M).
+\]
+\end{theorem}
+
+The degree in Theorem~\ref{thm:non} is strictly below the degree in Theorem~\ref{thm:cof} by the separation of $\B$ and $\D$ in \cite[Question~5.2 and preceding discussion]{mcd}. Both equivalences concern sequences of computable objects. The two numerical invariants $\mathfrak b$ and $\mathfrak d$ of set theory have different definitions.
+
+Rupprecht's earlier oracle-level characterization concerns a single relativized Schnorr test which engulfs all ordinary Schnorr null sets \cite{rupprecht,brendle}. Here the output is a family, every one of whose rows is an ordinary computable test. Its joint enumeration uses the input oracle. The known forward reductions for these precise mass problems come from McDonald, building on the morphisms of Greenberg, Kuyper and Turetsky \cite{mcd,gkt}.
+
+\section{Listing computable parameters}
+\begin{lemma}\label{lem:list}
+Every member of $\D$ uniformly computes a list of total computable functions containing every total computable function exactly as a row, with repetitions permitted.
+\end{lemma}
+\begin{proof}
+Fix a standard enumeration $(\varphi_e)$ of partial computable functions. For a program $e$, a row index $i$, and a finite string $\sigma$ of natural numbers, define a row as follows. Below $|\sigma|$ return the corresponding symbol of $\sigma$. At $n\geq |\sigma|$ run $\varphi_e(n)$ for $d_i(n)$ steps, returning the result if the computation has finished, and $0$ otherwise. For fixed parameters this is total and computable because $d_i$ is. The whole array is uniformly computable from the input sequence.
+
+If $\varphi_e$ is total, its running time as a function of $n$ is total computable. Choose $i$ eventually dominating it, and take $\sigma$ to be a sufficiently long initial segment of $\varphi_e$. The resulting row equals $\varphi_e$ at every input. The construction outputs all triples and makes neither choice effectively. This is a finite-prefix version of the time-bounding argument in \cite[Prop.~2.8]{mcd}.
+\end{proof}
+
+\section{A total parameterization of Schnorr tests}
+Number the finite unions of basic cylinders in Cantor space effectively, including the empty set. Each code specifies a clopen set whose measure is a dyadic rational, exactly computable from the code. Every natural number can be interpreted as such a code. Given any total function $p$, read $p(\langle n,s\rangle)$ as a proposed clopen set $C_{n,s}$. For each level, start with $V_{n,-1}=\varnothing$. At stage $s\geq0$ form $W=V_{n,s-1}\cup C_{n,s}$. Set
+\[
+V_{n,s}=\begin{cases}
+W &\lambda(W)\leq 2^{-n}\ \text{and}\ \lambda(W\setminus V_{n,s-1})\leq 2^{-s},\\
+V_{n,s-1}&\text{otherwise.}
+\end{cases}
+\]
+These are exact rational comparisons, including equality. Write $U_n=\bigcup_s V_{n,s}$.
+
+\begin{lemma}\label{lem:test}
+This procedure is total on all parameters, produces a test relative to the parameter, and has a computable parameter for every computable Schnorr test with prescribed open levels.
+\end{lemma}
+\begin{proof}
+We have $\lambda(U_n)\leq2^{-n}$ by continuity from below. At every stage $S\geq0$,
+\[
+0\leq\lambda(U_n)-\lambda(V_{n,S})\leq\sum_{s>S}2^{-s}=2^{-S}.
+\]
+The enumeration and this measure name are uniform in $p$. If a code for the closed complement is required, take the decidable tree of strings $\tau$ with $[\tau]\not\subseteq V_{n,|\tau|}$. It is prefix closed by monotonicity. Its paths are exactly the reals outside $U_n$.
+
+Now let $(O_n)$ be a computable Schnorr test. Use an increasing computable clopen exhaustion $E_{n,t}$ with union $O_n$. Uniformly in $n,s$ choose strictly increasing indices $t_{n,s}\geq s$ with
+\[
+  \lambda(O_n)-\lambda(E_{n,t_{n,s}})<2^{-(s+1)}.
+\]
+The strict inequality is semidecidable from the computable measure of $O_n$, and such indices always exist. A dovetailed search therefore terminates. Propose $C_{n,s}=E_{n,t_{n,s}}$. The total cap is satisfied at every step. The stage-zero increment is at most one. At a later stage $s$ the unadded measure after stage $s-1$ is strictly less than $2^{-s}$. Inductively every proposal is accepted. Since the checkpoint indices tend to infinity, every cylinder in the original enumeration is eventually present. Thus $U_n=O_n$ as open sets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cof}]
+Apply Lemma~\ref{lem:test} to every row of Lemma~\ref{lem:list}. Each output row is an ordinary computable test. Every specified computable test occurs level for level, so these rows witness $\cof(\Nul)\med\D$. The reverse chain
+\[
+ \D\med\cof(\M)\equiv_{\mathrm s}\cof(\M_C)\med\cof(\Nul)
+\]
+is the content of Propositions 3.14, 3.17 and 3.22 of \cite{mcd}.
+\end{proof}
+
+\section{Category and relative unions}
+An equally direct procedure lists every computably coded meagre set as an exact row. For each component $j$ let a total parameter give a candidate membership function $c_j$ on strings and a proposed finite string at each $\sigma$. Interpret the latter as a nonempty continuation, with a fixed one-symbol fallback, and denote the resulting proper extension of $\sigma$ by $w_j(\sigma)$. Keep a string $\tau$ in the output tree if the candidate accepts every prefix of $\tau$ and if $w_j(\sigma)$ is not a prefix of $\tau$ for any prefix $\sigma$ of $\tau$. Both tests are finite, on either alphabet. The output tree is prefix closed, and the entire cylinder $[w_j(\sigma)]$ misses its paths. It is therefore nowhere dense. Conversely, for a valid computable tree code, at every $\sigma$ one can search for a proper extension outside the tree. This search terminates because the path set contains no basic open cylinder. With these choices and the actual membership predicates the output trees agree with the given trees. Lemma~\ref{lem:list} now lists all computable meagre sets in either space.
+
+We finish by spelling out the relative union operation relevant to the observation after Remark 3.29 of \cite{mcd}. Given a joined sequence of Schnorr tests $(U^i_n)_{i,n}$, including their measure names, form
+\[
+  W_n=\bigcup_{i=0}^{\infty}U^i_{n+i+1}.
+\]
+Its measure is at most $2^{-n}$, and its intersection contains every $\bigcap_k U^i_k$. To compute $\lambda(W_n)$ to error $2^{-p}$ relative to the join, choose $m=p+2$ so the omitted tail for $i\geq m$ has total measure at most $2^{-n-m}$. For each of the first $m$ sets find a clopen subset omitting less than $2^{-(p+2)}/m$ in measure, using the same search as in Lemma~\ref{lem:test}. The union of these finitely many clopen sets has exactly computable measure and misses less than $2^{-p}$. This gives a single test relative to the join. The proof of the main theorem uses individual computable output rows because the join need not itself be computable.
+
+\section{Extracting unbounded clocks in Cantor space}
+
+The usual coding of $f\in\Nat^{\Nat}$ by $0^{f(0)}1\,0^{f(1)}1\cdots$ has an inverse only on sequences with infinitely many ones. A category-escaping family is allowed to have computable rows with finitely many ones. A rowwise conversion has to be defined there as well. We use a different partial map, one defined on \emph{every} computable binary sequence.
+
+Fix a computable infinite prefix-closed tree $K\subseteq 2^{<\Nat}$ with no computable infinite path. For completeness, put $\sigma$ in $K$ when for each $e<|\sigma|$, if program $e$ on input $e$ halts within $|\sigma|$ steps with a bit as its value, that bit differs from $\sigma(e)$. This test is finite and is preserved under taking prefixes. The diagonal-complement sequence, with arbitrary bits where the computation fails to return a bit, supplies an infinite path. If program $e$ computes the binary sequence $X$, then $X(e)=\varphi_e(e)$. All sufficiently long prefixes of $X$ therefore fail the defining test.
+
+For a computable binary sequence $X$, set
+\[
+  \ell_X(n)=\min\{t:X[n,n+t)\notin K\}.
+\]
+Here $X[n,n+t)$ is the word of length $t$ starting at $n$. Each tail of $X$ is computable, so it eventually exits $K$. Thus $\ell_X$ is a total computable function, read uniformly from $X$. It can take large values even when the first $n$ bits have already been fixed.
+
+\begin{lemma}\label{lem:clock}
+$\B\med\non(\M_C)$.
+\end{lemma}
+\begin{proof}
+For every total computable $h$ and $N\in\Nat$ let
+\[
+ E_{h,N}=\{X:\text{for all } n\geq N,\ X[n,n+h(n))\notin K\}.
+\]
+These are uniformly effectively closed sets for fixed $h$. A decidable tree for $E_{h,N}$ checks at a finite string $\sigma$ all $N\le n\le|\sigma|$ for which $n+h(n)\le|\sigma|$. Each $E_{h,N}$ is nowhere dense. Given a prefix $\sigma$, choose $n\ge\max(N,|\sigma|)$, extend $\sigma$ to length $n$, and append any word of length $h(n)$ in $K$. Such a word exists at every length and can be found by finite search. The resulting cylinder misses $E_{h,N}$.
+
+Given $(X_i)\in\non(\M_C)$, output $(\ell_{X_i})$. If some computable $h$ eventually dominated every row, then every $X_i$ would belong to the computably coded meagre set $\bigcup_N E_{h,N}$. Indeed, an exit at a length at most $h(n)$ implies exclusion of the length-$h(n)$ word by prefix closure. This contradicts the input property.
+\end{proof}
+
+\section{Using an unbounded family to escape meagre sets}
+
+The converse needs a different kind of control. A row of an unbounded family may beat a prescribed running time at very few inputs. We arrange that either a long successful extension has already been secured or every sufficiently late input is available for another attempt.
+
+\begin{lemma}\label{lem:escape}
+$\non(\M)\med\B$.
+\end{lemma}
+\begin{proof}
+Fix an input $(b_i)\in\B$. For each program index $e$ and row $i$ we construct a point $Y_{e,i}\in\Nat^{\Nat}$. Regard $e$ as an attempted program for the membership predicate of a sequence of trees $(T_j)$. On a finite string $\sigma$ of length $n$, let $P_e(\sigma)$ be the following partial procedure. Search in a fixed effective order for a proper extension $\tau$ of $\sigma$ which the program reports to be outside $T_j$ for every $j\le n$. When $e$ is a valid meagre code, all membership tests terminate and such an extension exists. Indeed, one can leave each of finitely many nowhere dense trees in turn, preserving the earlier exclusions by prefix closure.
+
+Start with the empty string. At a current prefix $\sigma$ of length $n$, simulate $P_e(\sigma)$ for $b_i(n)$ steps. If it returns a proper extension in time, append the entire extension beyond $\sigma$. Otherwise append one zero. Each step increases the length and takes finite time even for an invalid $e$. For fixed $e,i$, the resulting point is computable because $b_i$ is computable. The sequence of all these points is uniform in the joined input.
+
+Now fix a valid $e$. The running times of $P_e$ on arbitrary strings of length $n$ need not be bounded computably in $n$. Only finitely many such strings can actually occur in our procedure, even when the clock varies. To see this effectively, start with the empty string and branch at every prefix $\eta$ of length less than $n$ into the two possibilities $\eta^{\frown}\langle 0\rangle$ and $P_e(\eta)$. Stop each branch as soon as its length reaches or exceeds $n$. Every call is on a valid code, the branching is binary, and the depth is at most $n$, so this computation terminates. On all the strings reached at length \emph{exactly} $n$, run $P_e$ and take the maximum of the running times, including zero in the maximum. Call the result $t_e(n)$. It is a total computable function for this fixed $e$ and bounds the time at every possible starting prefix of length $n$.
+
+Choose $i$ with $b_i(n)>t_e(n)$ infinitely often. If only finitely many attempts for $Y_{e,i}$ succeeded, then eventually only a single zero would be appended at each step. Every sufficiently large $n$ would then occur as a starting length. At each of the infinitely many such $n$ beating $t_e(n)$ the attempt succeeds, a contradiction. Thus successful starts have unbounded lengths. For each $j$, a success at length $n\ge j$ places a prefix outside $T_j$, and all later prefixes preserve that exclusion. It follows that $Y_{e,i}$ lies outside $\bigcup_j[T_j]$. Every computable meagre code has some program $e$, so the output witnesses $\non(\M)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:non}]
+McDonald's Proposition 3.18 gives $\non(\M_C)\med\non(\M)$. Lemmas~\ref{lem:escape} and~\ref{lem:clock} complete the cycle. The two procedures use ordinary computability of each row at different points. It ensures that each binary tail exits $K$, and that the extension histories for each valid code admit a computable running-time bound.
+\end{proof}
+
+\paragraph{Research contributions.} I chose computability theory as a direction for this project and asked for results addressing identifiable public questions. Astra (OpenAI) developed the clopen parameterization, the escape-time construction, and the bounded simulations, and assisted with the manuscript.
+
+\begin{thebibliography}{4}
+\bibitem{mcd} L. McDonald, \emph{Maximal Eventually Different Families of Computable Functions}, 2026. \href{https://arxiv.org/abs/2607.17512}{arXiv:2607.17512}.
+\bibitem{rupprecht} N. Rupprecht, \emph{Relativized Schnorr tests with universal behavior}, Archive for Mathematical Logic \textbf{49} (2010), 555--570. \href{https://doi.org/10.1007/s00153-010-0187-6}{doi:10.1007/s00153-010-0187-6}.
+\bibitem{brendle} J. Brendle, A. Brooke-Taylor, K. M. Ng and A. Nies, \emph{An analogy between cardinal characteristics and highness properties of oracles}, Proceedings of the 13th Asian Logic Conference (2015), 1--28. \href{https://www.cs.auckland.ac.nz/~nies/papersnew/BrendleBrookeNgNies_Cichon_recursion_theory.pdf}{Author's copy}.
+\bibitem{gkt} N. Greenberg, R. Kuyper and D. Turetsky, \emph{Cardinal invariants, non-lowness classes, and Weihrauch reducibility}, Computability \textbf{8} (2019), 305--346. \href{https://doi.org/10.3233/COM-180219}{doi:10.3233/COM-180219}.
+\end{thebibliography}
+\end{document}
