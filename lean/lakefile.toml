@@ -1,0 +1,38 @@
+name = "recursive_clocks"
+version = "2.0.0"
+defaultTargets = ["ClockMain"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "ClockMain"
+roots = [
+  "ClockAdvance",
+  "ClockBlanket",
+  "ClockCategory",
+  "ClockEntrance",
+  "ClockFusion",
+  "ClockGate",
+  "ClockMain",
+  "ClockMarker",
+  "ClockMass",
+  "ClockMeasure",
+  "ClockNested",
+  "ClockPick",
+  "ClockPredict",
+  "ClockRefine",
+  "ClockRisk",
+  "ClockSchedule",
+  "ClockSlice",
+  "ClockStage",
+  "ClockTail",
+  "ClockTrace",
+  "ClockUniversal",
+  "ClockWrite"
+]

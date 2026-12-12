@@ -1,0 +1,112 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+ClockAdvance.lean  SHA-256 57acad7bdd58681ad6d006df35013325f3dc13094e3329e94438d081921301eb
+  ClockTests.advance [Classical.choice, Quot.sound, propext]
+  ClockTests.later_trans [Classical.choice, Quot.sound, propext]
+ClockBlanket.lean  SHA-256 0fabb3016bf687087461d1ce288cb67ea93194961d9f771f9e6a48705b3083a6
+  ClockTests.share [Classical.choice, Quot.sound, propext]
+  ClockTests.missed_hidden [Classical.choice, Quot.sound, propext]
+  ClockTests.escape_io [Classical.choice, Quot.sound, propext]
+  ClockTests.blanket_ae [Classical.choice, Quot.sound, propext]
+ClockCategory.lean  SHA-256 652b5be419f9d498ca4293e4a9a8d3d454e855f59e2d2816df70be45d48defe6
+  ClockTests.category_cover [Classical.choice, Quot.sound, propext]
+  ClockTests.category_add [Classical.choice, Quot.sound, propext]
+ClockEntrance.lean  SHA-256 f339d9ab3600c1a55c95b361cfeacf32b3970a11e172d654a7633a2df08e8094
+  ClockTests.not_rec [Classical.choice, Quot.sound, propext]
+  ClockTests.eventually_enters [Classical.choice, Quot.sound, propext]
+  ClockTests.entered [Classical.choice, Quot.sound, propext]
+  ClockTests.trap_iff [Classical.choice, Quot.sound, propext]
+  ClockTests.escape_iff_dom [Classical.choice, Quot.sound, propext]
+ClockFusion.lean  SHA-256 a544900012be981d0630bc8336953b0ae884c68b10330a2bee0e4610a1eda40f
+  ClockTests.thick_subproduct [Classical.choice, Quot.sound, propext]
+ClockGate.lean  SHA-256 e8ecda227bbabb6b7ad614761c33a99549ed0d9bba35a7346eccea02b735f870
+  ClockTests.keep_mono [Classical.choice, Quot.sound, propext]
+  ClockTests.keep_cap [Classical.choice, Quot.sound, propext]
+  ClockTests.keep_inc [Classical.choice, Quot.sound, propext]
+  ClockTests.keep_finite [Classical.choice, Quot.sound, propext]
+  ClockTests.keep_exact [Classical.choice, Quot.sound, propext]
+  ClockTests.checked_exact [Classical.choice, Quot.sound, propext]
+ClockMain.lean  SHA-256 14e312cabe08934b103fed8d3eb6f9d0cb9b5f75dbb9b174d63456a982436812
+  ClockTests.trace_captures [Classical.choice, Quot.sound, propext]
+ClockMarker.lean  SHA-256 ccf696c9aeb303b3f10a6693483a3e5789f8e66bbec24dbabcedccef6a98eb0a
+  ClockTests.markers_infinite [Classical.choice, Quot.sound, propext]
+  ClockTests.markers_bounded [Classical.choice, Quot.sound, propext]
+  ClockTests.row_exists [Classical.choice, Quot.sound, propext]
+  ClockTests.total_row [Classical.choice, Quot.sound, propext]
+  ClockTests.partial_row [Classical.choice, Quot.sound, propext]
+ClockMass.lean  SHA-256 9aae518bf7ca8c02d1db98f71d77f7817a662bf32dfbac2e6596162c07f83bd0
+  ClockTests.hits_card [Classical.choice, Quot.sound, propext]
+  ClockTests.large_common [Classical.choice, Quot.sound, propext]
+ClockMeasure.lean  SHA-256 a48a858d3c8c065e25b17cb6eca3a74c0632bfb48fbe0d49805e6183ccd2bc18
+  ClockTests.eps_pos [Classical.choice, Quot.sound, propext]
+  ClockTests.eps_next [Classical.choice, Quot.sound, propext]
+  ClockTests.eps_anti [Classical.choice, Quot.sound, propext]
+  ClockTests.eps_small [Classical.choice, Quot.sound, propext]
+  ClockTests.mass_limit [Classical.choice, Quot.sound, propext]
+  ClockTests.mass_le [Classical.choice, Quot.sound, propext]
+  ClockTests.mass_tail [Classical.choice, Quot.sound, propext]
+ClockNested.lean  SHA-256 19d4adbf63119bbfe21b8fc9b3f2688bd2ca9f07da6802f60951f1f294458f5b
+  ClockTests.meeting_chain [Classical.choice, Quot.sound, propext]
+  ClockTests.caught [Classical.choice, Quot.sound, propext]
+ClockPick.lean  SHA-256 9c48c80ce415e73dd68fb54f87f2ac5f42764b1999c25898cf1ba89405cb0c39
+  ClockTests.zone_size [Quot.sound, propext]
+  ClockTests.zone_far [Quot.sound, propext]
+  ClockTests.available [Classical.choice, Quot.sound, propext]
+  ClockTests.picked [Classical.choice, Quot.sound, propext]
+  ClockTests.blocked_step [Classical.choice, Quot.sound, propext]
+  ClockTests.blocked_size [Classical.choice, Quot.sound, propext]
+  ClockTests.blocked_mono [Classical.choice, Quot.sound, propext]
+  ClockTests.level_gap [Classical.choice, Quot.sound, propext]
+ClockPredict.lean  SHA-256 2f7fb994a4d8791128b2911e9b1135c066938150ff2e0e689e6ec642dfaa0ce0
+  ClockTests.hit_any [Quot.sound, propext]
+  ClockTests.predict_at [Classical.choice, Quot.sound, propext]
+  ClockTests.predict_hit [Classical.choice, Quot.sound, propext]
+  ClockTests.predict_io [Classical.choice, Quot.sound, propext]
+  ClockTests.predict_ae [Classical.choice, Quot.sound, propext]
+  ClockTests.hit_mono []
+ClockRefine.lean  SHA-256 37bf04e144b437bb90dbcaf42413de51416cac9be07a5cb4b2f61ac10ca1a191
+  ClockTests.avoidance_box [Classical.choice, Quot.sound, propext]
+ClockRisk.lean  SHA-256 082e82234dac94af4ea5540be7faccd8985a6556b835c2e12c656aed69d48a64
+  ClockTests.safe_path [Classical.choice, Quot.sound, propext]
+  ClockTests.section_cost [Classical.choice, Quot.sound, propext]
+ClockSchedule.lean  SHA-256 95ff1dc1d820cb30b8d2e0dedd066ff8a2a053043d12f12961fe406b1f96cb8d
+  ClockTests.times_bound [Classical.choice, Quot.sound, propext]
+  ClockTests.slab [Classical.choice, Quot.sound, propext]
+  ClockTests.many_fit [Classical.choice, Quot.sound, propext]
+  ClockTests.packet_exists [Classical.choice, Quot.sound, propext]
+  ClockTests.times_strict []
+ClockSlice.lean  SHA-256 2da0364425fdaf8986e08de70d1c030f774df21e03d371a9deba1d75c07e0a19
+  ClockTests.back_closed [Classical.choice, Quot.sound, propext]
+  ClockTests.split_axis [Classical.choice, Quot.sound, propext]
+  ClockTests.freeze_axis [Classical.choice, Quot.sound, propext]
+ClockStage.lean  SHA-256 4fe42e3a6920f69bcd27dcc918dbc7b53f980885cf46bea6d6a26b5f487180e2
+  ClockTests.freeze_gap [Classical.choice, Quot.sound, propext]
+ClockTail.lean  SHA-256 0890fb4a39da71726bbcc989d9c46b4a11006ffbbb4c11e29b849b85eac3449c
+  ClockTests.block_mono [Classical.choice, Quot.sound, propext]
+  ClockTests.block_mem [Classical.choice, Quot.sound, propext]
+  ClockTests.block_mass [Classical.choice, Quot.sound, propext]
+  ClockTests.lim_exact [Classical.choice, Quot.sound, propext]
+  ClockTests.block_has []
+ClockTrace.lean  SHA-256 b8adf715531ee8bea70c9a002849ce820baaece597c40fca2059f6b7b89cfeb3
+  ClockTests.thin_card [Classical.choice, Quot.sound, propext]
+  ClockTests.trace_size [Classical.choice, Quot.sound, propext]
+ClockUniversal.lean  SHA-256 9864a9d3a34acc68fa1dc134f0ccb9bce66023e3696acfd83a260af1b0a84b01
+  ClockTests.pen_mono [Classical.choice, Quot.sound, propext]
+  ClockTests.pen_covers [Classical.choice, Quot.sound, propext]
+  ClockTests.partial_form [Classical.choice, Quot.sound, propext]
+  ClockTests.pen_clopen [Classical.choice, Quot.sound, propext]
+  ClockTests.geometric [Classical.choice, Quot.sound, propext]
+  ClockTests.pen_cap [Classical.choice, Quot.sound, propext]
+ClockWrite.lean  SHA-256 4eb2ef90c96f3c193a67c42a4e7942294c2039366d235ffbd15ed2aeb09a863f
+  ClockTests.action_fits [Classical.choice, Quot.sound, propext]
+  ClockTests.action_late [Classical.choice, Quot.sound, propext]
+  ClockTests.before [Classical.choice, Quot.sound, propext]
+  ClockTests.action_disjoint [Classical.choice, Quot.sound, propext]
+  ClockTests.write_shows [Classical.choice, Quot.sound, propext]
+  ClockTests.avoid [Classical.choice, Quot.sound, propext]
+
+22 local modules passed.
+Exit status 0.
