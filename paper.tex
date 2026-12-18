@@ -1,11 +1,9 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\D}{\mathcal D}\newcommand{\Nul}{\mathcal N}\newcommand{\M}{\mathcal M}\newcommand{\Nat}{\mathbb N}
 \newcommand{\cof}{\operatorname{Cof}}\newcommand{\med}{\leq_{\mathrm s}}
@@ -23,10 +21,18 @@
 \newcommand{\pmeas}{\lambda}
 \newcommand{\io}{\text{ infinitely often}}
 \newcommand{\up}{\upharpoonright}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Dominating and unbounded families in the computable Cichoń diagram\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
+{\fontsize{19bp}{23bp}\selectfont\bfseries Dominating and unbounded families\\ in the computable Cichoń diagram\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
 We determine all the Muchnik comparisons in McDonald's Cichoń diagram for sequences of individually computable objects. There are exactly four degrees, linearly ordered. In increasing order they are null additivity, null covering, unboundedness and domination. Meagre additivity is at the unbounded level and meagre covering at the dominating level. We identify null additivity with escape from computable traces. To separate it from null covering we construct a sequence of computable rows escaping every such trace whose join cannot even compute a single relative Schnorr test covering the computable reals. The construction uses an effective refinement of positive closed sets to products with prescribed large finite factors. For the next separation we give a computably dominated join of computable null codes covering every computable real.
